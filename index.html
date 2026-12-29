@@ -37,5 +37,10 @@ async function show(){
  document.write(new TextDecoder().decode(html));
  document.close();
 }
-show().catch(()=>{});
+if(/^#[A-Za-z0-9_-]{22}$/.test(location.hash)){
+ document.querySelector("main").hidden=true;
+ window.addEventListener("load",()=>{
+   show().catch(()=>{document.querySelector("main").hidden=false});
+ },{once:true});
+}
 </script></body></html>
